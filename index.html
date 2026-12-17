@@ -1,77 +1,14 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vietnam inflation</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main>
-    <header>
-      <div>
-        <h1 data-i18n="title"></h1>
-        <p class="muted" id="freshness"></p>
-      </div>
-      <div class="segmented" id="language" role="group" aria-label="Ngôn ngữ / Language">
-        <button type="button" data-value="vi" lang="vi" aria-label="Tiếng Việt (VI)">VI</button>
-        <button type="button" data-value="en" lang="en" aria-label="English (EN)">EN</button>
-      </div>
-    </header>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vietnam inflation</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
     <noscript>This page needs JavaScript. / Trang này cần JavaScript.</noscript>
-    <p id="error" role="alert" hidden></p>
-
-    <div id="content" hidden>
-      <section class="latest" aria-labelledby="latest-label">
-        <h2 id="latest-label"></h2>
-        <p class="hero" id="latest-value"></p>
-        <p id="latest-change"></p>
-      </section>
-
-      <div class="filters">
-        <div class="segmented" id="view" role="group"></div>
-        <div class="segmented" id="range" role="group"></div>
-      </div>
-
-      <section class="card" aria-labelledby="chart-title">
-        <h2 id="chart-title"></h2>
-        <p class="muted" id="chart-subtitle"></p>
-        <div id="chart" tabindex="0" role="slider">
-          <svg aria-hidden="true"></svg>
-          <div id="tooltip" hidden><strong></strong><span></span></div>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="table-title">
-        <h2 id="table-title" data-i18n="tableTitle"></h2>
-        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-title">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col" id="col-period"></th>
-                <th scope="col" data-i18n="colRate"></th>
-                <th scope="col" id="col-change"></th>
-              </tr>
-            </thead>
-            <tbody id="rows"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <footer>
-        <h2 data-i18n="aboutTitle"></h2>
-        <p data-i18n="aboutMonthly"></p>
-        <p data-i18n="aboutYearly"></p>
-        <p><span data-i18n="sources"></span>
-          <a href="https://data.imf.org/" data-i18n="sourceMonthly"></a> ·
-          <a href="https://www.imf.org/external/datamapper/PCPIPCH@WEO/VNM" data-i18n="sourceYearly"></a>
-        </p>
-      </footer>
-    </div>
-  </main>
-  <script src="data/inflation.js"></script>
-  <script src="app.js"></script>
-</body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

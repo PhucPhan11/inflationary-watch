@@ -1,20 +1,41 @@
 # inflationary-watch
 
-A small website showing Vietnam's inflation rate, from the latest figure back to 1980. It runs on your own computer, in Vietnamese or English.
+A small website showing Vietnam's inflation rate, from the latest figure back to 1980, in Vietnamese or English. Built with React, TypeScript, Vite and Recharts.
 
-## Open it
+## Use it
 
-Double-click `index.html`. No installation or internet connection is needed.
-
-## Refresh the data
-
-With [Node.js](https://nodejs.org/) 20 or newer:
+You need [Node.js](https://nodejs.org/) 22.12 or newer. The first time, run:
 
 ```
-node scripts/update-data.mjs
+npm install
+npm run build
 ```
 
-Then reload the page. If the download fails, the existing data is kept.
+Then double-click `dist/index.html`. It is one self-contained file and works offline.
+
+| Command | What it does |
+|---|---|
+| `npm run refresh` | Downloads the latest data and rebuilds `dist/index.html` |
+| `npm run dev` | Opens a live preview that updates as you edit |
+| `npm run build` | Checks the code and rebuilds `dist/index.html` |
+| `npm test` | Runs the tests |
+
+If a download fails, the existing data is kept.
+
+In IntelliJ IDEA or WebStorm, the same commands are in the run menu at the top right: **Dev**, **Test**, **Build**, **Refresh data** and **Install**. They are stored in `.run/`.
+
+## Change it
+
+| To change | Edit |
+|---|---|
+| Wording | `src/i18n/en.ts` and `src/i18n/vi.ts` (the build fails if one is missing an entry) |
+| Time ranges | `RANGES` in `src/lib/series.ts`, plus a label in both language files |
+| Colours | The top of `src/styles.css` (light mode, then dark mode) |
+| Chart | `src/components/InflationChart.tsx` |
+| Page order and layout | `src/App.tsx` |
+| Data source | `scripts/update-data.mjs` |
+
+Don't edit `src/data/inflation.json` or `dist/` by hand; the commands above regenerate them.
 
 ## Data
 
