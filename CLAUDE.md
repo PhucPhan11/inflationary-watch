@@ -28,7 +28,8 @@ There is no linter configured; `tsc` runs in strict mode with `noUnusedLocals`/`
 **`src/lib/` holds the pure logic, all tested in `lib.test.ts`:**
 - `series.ts`: views (`monthly` | `yearly`), `RANGES` per view (each range is a function that finds the first visible index), `DEFAULT_RANGE`, `DECIMALS` per view (yearly source only publishes 1 decimal), and `visiblePoints()`, which computes the period-over-period `change`. The first visible point is compared with the point *before* the range when one exists, and is null only for the first figure on record.
 - `axis.ts`: tick generation for the chart (`rateTicks`, `timeTicks`).
-- `format.ts`: `createFormat(language)` for locale-aware number and period formatting.
+- `format.ts`: `createFormat(language)` for locale-aware number, money (VND), compact and period formatting.
+- `purchasing.ts`: the money-value calculator. `equivalentSeries()` chains yearly rates into a price index (the first year's rate is unused); `latestEstimate()` carries the last completed year forward to the latest month at the average year-over-year rate of the months after June. Rendered by `PurchasingPower.tsx`, which always uses the full yearly series, outside the view and range filters.
 
 **i18n.** `src/i18n/en.ts` defines the `Messages` type; `vi.ts` is typed as `Messages`, so a missing or extra key fails the build. Some messages are functions taking formatted arguments. `LanguageContext.tsx` provides `{ language, setLanguage, text, format }` through `useLanguage()`. The language is persisted in `localStorage` (failures are tolerated), defaults to the browser language, and syncs `<html lang>` and `document.title`.
 

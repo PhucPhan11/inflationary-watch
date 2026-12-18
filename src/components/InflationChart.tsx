@@ -7,9 +7,9 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { labelsMonths, rateTicks, timeTicks } from '../lib/axis';
 import { DECIMALS, type Point, type View } from '../lib/series';
 
-const RIGHT_MARGIN = 24;
-const AXIS_LINE = { stroke: 'var(--axis)' };
-const AXIS_TEXT = { fill: 'var(--text-muted)' };
+export const RIGHT_MARGIN = 24;
+export const AXIS_LINE = { stroke: 'var(--axis)' };
+export const AXIS_TEXT = { fill: 'var(--text-muted)' };
 
 interface Props {
   points: Point[];
@@ -145,7 +145,7 @@ export function InflationChart({ points, view }: Props) {
   );
 }
 
-function TimeAxis({ periods, axisWidth }: { periods: string[]; axisWidth: number }) {
+export function TimeAxis({ periods, axisWidth }: { periods: string[]; axisWidth: number }) {
   const { format } = useLanguage();
   const width = (useChartWidth() ?? 0) - axisWidth - RIGHT_MARGIN;
   const byMonth = labelsMonths(periods);
@@ -172,7 +172,7 @@ interface PointLabelProps {
   viewBox?: { x: number; y: number; width: number; height: number }; // supplied by Recharts
 }
 
-function PointLabel({ value, below, minX, viewBox }: PointLabelProps) {
+export function PointLabel({ value, below, minX, viewBox }: PointLabelProps) {
   const chartWidth = useChartWidth() ?? 0;
   if (!viewBox) return null;
   const half = value.length * 3.8; // approximate half-width, keeps the label inside the chart

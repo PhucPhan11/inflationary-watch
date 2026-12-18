@@ -112,6 +112,35 @@ thead th {
 tbody th { font-weight: 400; white-space: nowrap; }
 td:last-child { color: var(--text-muted); }
 
+.calc-inputs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.calc-inputs label { display: flex; flex-direction: column; gap: 4px; color: var(--text-muted); font-size: 0.8125rem; }
+.calc-inputs input, .calc-inputs select {
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--axis);
+  border-radius: 8px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.calc-inputs input { width: 14em; max-width: 100%; }
+.calc-result { margin-top: 20px; }
+.calc-hero { margin: 4px 0; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 600; line-height: 1.2; }
+.calc-note { margin-top: 8px; max-width: 70ch; }
+.calc-subheading { margin: 24px 0 0; font-size: 0.9375rem; }
+.tag {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--axis);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  vertical-align: middle;
+}
+tr.selected th, tr.selected td { background: var(--grid); font-weight: 600; }
+
 footer { margin-top: 32px; color: var(--text-muted); font-size: 0.875rem; }
 footer h2 { color: var(--text); }
 footer p { max-width: 70ch; margin-top: 8px; }

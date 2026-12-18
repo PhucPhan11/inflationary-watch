@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { InflationChart } from './components/InflationChart';
 import { InflationTable } from './components/InflationTable';
 import { LatestRate } from './components/LatestRate';
+import { PurchasingPower } from './components/PurchasingPower';
 import { SegmentedControl } from './components/SegmentedControl';
 import savedData from './data/inflation.json';
 import { useLanguage } from './i18n/LanguageContext';
@@ -46,6 +47,7 @@ export function App() {
 
       <InflationChart key={`chart-${selection}`} points={points} view={view} />
       <InflationTable key={`table-${selection}`} points={points} view={view} />
+      <PurchasingPower yearly={data.yearly} monthly={data.monthly} />
       <About />
     </main>
   );

@@ -34,6 +34,23 @@ export const vi: Messages = {
     yearly: 'Thay đổi so với năm trước (điểm %)',
   },
 
+  calcTitle: 'Giá trị đồng tiền theo thời gian',
+  calcSubtitle: 'Số tiền cần có ở các năm khác để mua cùng lượng hàng hóa và dịch vụ, tính theo lạm phát bình quân năm.',
+  amountLabel: 'Số tiền (VND)',
+  yearLabel: 'Vào năm',
+  calcEmpty: 'Nhập số tiền để xem giá trị của nó ở các năm khác.',
+  calcHeadline: (amount, year) => `${amount} năm ${year} mua được tương đương`,
+  calcIn: (value, period) => `${value} ${period.includes('/') ? 'vào ' : 'năm '}${period}`,
+  estimateTag: 'ước tính',
+  estimateNote: (period, year, rate, months, from) =>
+    `Số liệu ${period} là ước tính: giá năm ${year} được tính tiếp với mức ${rate} mỗi năm, là tỷ lệ bình quân của ${months} tháng kể từ ${from}.`,
+  calcChartTitle: 'Số tiền tương đương theo năm',
+  calcChartNote: 'Thang logarit: mỗi nấc cao hơn gấp mười lần nấc bên dưới.',
+  calcChartLabel: (amount, year) => `Biểu đồ giá trị tương đương của ${amount} năm ${year} qua các năm. Bảng bên dưới có đầy đủ số liệu.`,
+  calcYearColumn: 'Năm',
+  calcValueColumn: 'Số tiền tương đương',
+  calcChangeColumn: (year) => `Thay đổi so với ${year}`,
+
   aboutTitle: 'Về số liệu này',
   aboutMonthly: 'Theo tháng: giá tiêu dùng tăng bao nhiêu so với cùng tháng của năm trước.',
   aboutYearly:

@@ -34,6 +34,23 @@ export const en = {
     yearly: 'Change from previous year (points)',
   } satisfies Record<View, string>,
 
+  calcTitle: 'What money is worth over time',
+  calcSubtitle: 'The amount needed in other years to buy the same goods and services, based on yearly average inflation.',
+  amountLabel: 'Amount (VND)',
+  yearLabel: 'In year',
+  calcEmpty: 'Enter an amount to see what it is worth in other years.',
+  calcHeadline: (amount: string, year: string) => `${amount} in ${year} buys about as much as`,
+  calcIn: (value: string, period: string) => `${value} in ${period}`,
+  estimateTag: 'estimate',
+  estimateNote: (period: string, year: string, rate: string, months: number, from: string) =>
+    `The ${period} figure is an estimate: ${year} prices carried forward at ${rate} a year, the average rate of the ${months} months from ${from}.`,
+  calcChartTitle: 'Equivalent amount by year',
+  calcChartNote: 'Logarithmic scale: each step up is ten times the one below.',
+  calcChartLabel: (amount: string, year: string) => `Chart of what ${amount} in ${year} equals in each year. The table below has every figure.`,
+  calcYearColumn: 'Year',
+  calcValueColumn: 'Equivalent amount',
+  calcChangeColumn: (year: string) => `Change from ${year}`,
+
   aboutTitle: 'About these figures',
   aboutMonthly: 'Monthly: how much consumer prices rose compared with the same month one year earlier.',
   aboutYearly:

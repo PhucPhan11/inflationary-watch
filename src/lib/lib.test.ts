@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { rateTicks, timeTicks } from './axis';
 import { createFormat } from './format';
+import { equivalentSeries, latestEstimate } from './purchasing';
 import { visiblePoints, type Series } from './series';
 
 const years = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
@@ -47,6 +48,16 @@ describe('createFormat', () => {
     expect(vi.period('2026-11', 'short')).toBe('11/2026');
     expect(vi.period('2025')).toBe('2025');
   });
+
+  it('writes amounts in dong for each language', () => {
+    const plain = (text: string) => text.replace(/\u00a0/g, ' ');
+    expect(plain(vi.money(10_000_000))).toBe('10.000.000 ₫');
+    expect(en.money(10_701_880.4)).toBe('₫10,701,880');
+    expect(en.money(0.0123)).toBe('₫0.012');
+    expect(en.money(0)).toBe('₫0');
+    expect(en.grouped(1234567)).toBe('1,234,567');
+    expect(vi.grouped(1234567)).toBe('1.234.567');
+  });
 });
 
 describe('axis ticks', () => {
@@ -64,5 +75,39 @@ describe('axis ticks', () => {
   it('labels Januaries on long monthly ranges and months on short ones', () => {
     expect(timeTicks(months(2022, 2026), 800)).toEqual(['2022-01', '2023-01', '2024-01', '2025-01', '2026-01']);
     expect(timeTicks(months(2026, 2026), 2000)).toHaveLength(12);
+  });
+});
+
+describe('purchasing power', () => {
+  const yearly: Series = [['2022', 3.2], ['2023', 3.3], ['2024', 3.6], ['2025', 3.3]];
+
+  it('chains the yearly rates forward from the chosen year', () => {
+    const values = equivalentSeries(yearly, 10_000_000, '2023');
+    expect(values.map(({ period }) => period)).toEqual(['2022', '2023', '2024', '2025']);
+    expect(values[2].value).toBeCloseTo(10_360_000, 4);
+    expect(values[3].value).toBeCloseTo(10_000_000 * 1.036 * 1.033, 4);
+  });
+
+  it('divides going back, and keeps the amount in the chosen year', () => {
+    const values = equivalentSeries(yearly, 10_000_000, '2023');
+    expect(values[0].value).toBeCloseTo(10_000_000 / 1.033, 4);
+    expect(values[1].value).toBe(10_000_000);
+    expect(equivalentSeries(yearly, 500, '2025')[3].value).toBe(500);
+  });
+
+  it('returns nothing for a year without data', () => {
+    expect(equivalentSeries(yearly, 1, '1999')).toEqual([]);
+  });
+
+  it('estimates the latest month from the months after June of the last year', () => {
+    const monthly: Series = [['2025-06', 9], ['2025-07', 3], ['2025-08', 5], ['2026-01', 4]];
+    const estimate = latestEstimate(yearly, monthly);
+    expect(estimate).toMatchObject({ period: '2026-01', months: 3, rate: 4, from: '2025-07' });
+    expect(estimate?.factor).toBeCloseTo(1.04 ** 0.25, 10);
+  });
+
+  it('has no estimate without a month after June of the last year', () => {
+    expect(latestEstimate(yearly, [['2025-05', 3], ['2025-06', 3]])).toBeNull();
+    expect(latestEstimate([], [['2025-07', 3]])).toBeNull();
   });
 });
